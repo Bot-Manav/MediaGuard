@@ -10,10 +10,15 @@ This module is SEPARATE from image analysis because:
 
 import re
 import os
-import joblib
+import logging
 import numpy as np
+from pathlib import Path
 from typing import Dict, Any, List, Optional
 from collections import Counter
+
+from modules.model_integrity import REPO_ROOT, safe_joblib_load
+
+logger = logging.getLogger(__name__)
 
 
 class FakeNewsDetectionEngine:
@@ -38,15 +43,20 @@ class FakeNewsDetectionEngine:
         self._load_models()
 
     def _load_models(self):
-        """Load the trained ML models if they exist."""
+        """Load the trained ML models after verifying SHA-256 integrity."""
         try:
-            if os.path.exists(self.model_path) and os.path.exists(self.vectorizer_path):
-                self.model = joblib.load(self.model_path)
-                self.vectorizer = joblib.load(self.vectorizer_path)
+            model_file = REPO_ROOT / self.model_path
+            vectorizer_file = REPO_ROOT / self.vectorizer_path
+            if model_file.exists() and vectorizer_file.exists():
+                self.model = safe_joblib_load(model_file)
+                self.vectorizer = safe_joblib_load(vectorizer_file)
                 self.feature_names = self.vectorizer.get_feature_names_out()
-                print("ML models for fake news detection loaded successfully.")
-        except Exception as e:
-            print(f"Error loading ML models: {e}")
+                logger.info("ML models for fake news detection loaded successfully.")
+        except Exception:
+            self.model = None
+            self.vectorizer = None
+            self.feature_names = None
+            logger.exception("Error loading ML models")
     
     def _get_explainability_signals(self, text: str) -> List[str]:
         """Extra feature importance from the model to provide human-readable reasons."""

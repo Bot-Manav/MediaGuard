@@ -1,0 +1,5 @@
+# SHA-256 integrity manifest for MediaGuard local model artifacts (SEC-16)
+# Verify manually with: sha256sum -c models.sha256
+e886623d53ed99455cd4e06fe4d5d4213535406d0580a4fe1c4551ce34bc4d40  models/deepfake_model.pkl
+a0644d5b142b0244e41167b14b7e223dfaa85ba243c61625de231f9e8f248b30  models/fake_news_model.pkl
+933f9d171a7e7827feb29c731b84ce68ce351e490276fbe8d7bcf8746f000109  models/fake_news_vectorizer.pkl

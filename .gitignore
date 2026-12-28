@@ -1,0 +1,58 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+antenv/
+
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs & temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# New ML model binaries (existing tracked models in models/ are pinned via models.sha256)
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Notebooks & build artifacts
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/
+.idea/
